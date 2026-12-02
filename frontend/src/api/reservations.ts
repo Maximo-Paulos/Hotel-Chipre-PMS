@@ -76,6 +76,10 @@ export type Reservation = {
   manual_rate_reason?: string | null;
   notes?: string | null;
   arrival_time_hint?: string | null;
+  reconfirmation_sent_at?: string | null;
+  reconfirmation_response?: ReconfirmationResponse | null;
+  reconfirmation_responded_at?: string | null;
+  reconfirmation_note?: string | null;
   reservation_comment?: string | null;
   company_extension_request_pending?: boolean;
   company_extension_request_note?: string | null;
@@ -666,6 +670,43 @@ export const cancelReservation = (id: number, session?: SessionLike, temporaryGr
 
 export const markReservationNoShow = (id: number, payload: ReservationNoShowPayload, session?: SessionLike) =>
   apiFetch<Reservation>(`/api/reservations/${id}/noshow`, { method: "POST", data: payload, session });
+
+export type ReconfirmationResponse = "arriving" | "change_requested" | "cancel_requested";
+
+export type ReconfirmationLink = {
+  url: string;
+  message: string;
+  whatsapp_url: string | null;
+  sent_at: string;
+};
+
+export const createReconfirmationLink = (id: number, session?: SessionLike) =>
+  apiFetch<ReconfirmationLink>(`/api/reservations/${id}/reconfirmation-link`, { method: "POST", session });
+
+// Guest-facing (no login): the signed token in the link is the credential.
+export type PublicReconfirmation = {
+  hotel_name: string;
+  guest_first_name: string | null;
+  check_in_date: string;
+  check_out_date: string;
+  status: ReservationStatus;
+  can_respond: boolean;
+  response: ReconfirmationResponse | null;
+  responded_at: string | null;
+  arrival_time_hint: string | null;
+};
+
+export const getPublicReconfirmation = (token: string) =>
+  apiFetch<PublicReconfirmation>(`/api/public/reconfirmations/${encodeURIComponent(token)}`, { method: "GET" });
+
+export const answerPublicReconfirmation = (
+  token: string,
+  payload: { response: ReconfirmationResponse; arrival_time?: string; note?: string }
+) =>
+  apiFetch<PublicReconfirmation>(`/api/public/reconfirmations/${encodeURIComponent(token)}`, {
+    method: "POST",
+    data: payload
+  });
 
 export const moveReservationRoom = (id: number, payload: ReservationRoomMovePayload, session?: SessionLike) =>
   apiFetch<ReservationRoomMoveResponse>(`/api/reservations/${id}/room-move`, { method: "POST", data: payload, session });

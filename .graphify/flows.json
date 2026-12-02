@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-09T19:36:29.233Z",
+  "generatedAt": "2026-12-02T17:24:13.700Z",
   "graphPath": ".graphify/graph.json",
   "maxDepth": 15,
   "includeTests": false,
@@ -931,6 +931,38 @@
       "warnings": []
     },
     {
+      "id": "flow:api_queryinvalidation_reconcilecommittedreservationrecord",
+      "name": "reconcileCommittedReservationRecord",
+      "entryPoint": "api_queryinvalidation_reconcilecommittedreservationrecord",
+      "entryPointId": "api_queryinvalidation_reconcilecommittedreservationrecord",
+      "path": [
+        "api_queryinvalidation_reconcilecommittedreservationrecord",
+        "api_queryinvalidation_refreshreservationrecordstate",
+        "api_queryinvalidation_updatereservationcachefromcommittedpatch",
+        "api_queryinvalidation_refreshreservationqueries",
+        "api_queryinvalidation_invalidatequeriesinbackground",
+        "api_queryinvalidation_validhotelid",
+        "api_queryinvalidation_refreshhotelqueries"
+      ],
+      "qualifiedPath": [
+        "api_queryinvalidation_reconcilecommittedreservationrecord",
+        "api_queryinvalidation_refreshreservationrecordstate",
+        "api_queryinvalidation_updatereservationcachefromcommittedpatch",
+        "api_queryinvalidation_refreshreservationqueries",
+        "api_queryinvalidation_invalidatequeriesinbackground",
+        "api_queryinvalidation_validhotelid",
+        "api_queryinvalidation_refreshhotelqueries"
+      ],
+      "depth": 3,
+      "nodeCount": 7,
+      "fileCount": 1,
+      "files": [
+        "frontend/src/api/queryInvalidation.ts"
+      ],
+      "criticality": 0.43,
+      "warnings": []
+    },
+    {
       "id": "flow:api_queryinvalidation_refreshcashstate",
       "name": "refreshCashState",
       "entryPoint": "api_queryinvalidation_refreshcashstate",
@@ -1541,6 +1573,30 @@
       "warnings": []
     },
     {
+      "id": "flow:services_reservation_reconfirmation_service_issue_token",
+      "name": "issue_token",
+      "entryPoint": "services_reservation_reconfirmation_service_issue_token",
+      "entryPointId": "services_reservation_reconfirmation_service_issue_token",
+      "path": [
+        "services_reservation_reconfirmation_service_issue_token",
+        "services_reservation_reconfirmation_service_signature",
+        "services_reservation_reconfirmation_service_secret"
+      ],
+      "qualifiedPath": [
+        "services_reservation_reconfirmation_service_issue_token",
+        "services_reservation_reconfirmation_service_signature",
+        "services_reservation_reconfirmation_service_secret"
+      ],
+      "depth": 2,
+      "nodeCount": 3,
+      "fileCount": 1,
+      "files": [
+        "app/services/reservation_reconfirmation_service.py"
+      ],
+      "criticality": 0.42,
+      "warnings": []
+    },
+    {
       "id": "flow:api_auth_link_google",
       "name": "link_google",
       "entryPoint": "api_auth_link_google",
@@ -1751,32 +1807,6 @@
       ],
       "qualifiedPath": [
         "api_queryinvalidation_refreshreservationgueststate",
-        "api_queryinvalidation_refreshreservationqueries",
-        "api_queryinvalidation_refreshhotelqueries",
-        "api_queryinvalidation_validhotelid"
-      ],
-      "depth": 2,
-      "nodeCount": 4,
-      "fileCount": 1,
-      "files": [
-        "frontend/src/api/queryInvalidation.ts"
-      ],
-      "criticality": 0.42,
-      "warnings": []
-    },
-    {
-      "id": "flow:api_queryinvalidation_refreshreservationrecordstate",
-      "name": "refreshReservationRecordState",
-      "entryPoint": "api_queryinvalidation_refreshreservationrecordstate",
-      "entryPointId": "api_queryinvalidation_refreshreservationrecordstate",
-      "path": [
-        "api_queryinvalidation_refreshreservationrecordstate",
-        "api_queryinvalidation_refreshreservationqueries",
-        "api_queryinvalidation_refreshhotelqueries",
-        "api_queryinvalidation_validhotelid"
-      ],
-      "qualifiedPath": [
-        "api_queryinvalidation_refreshreservationrecordstate",
         "api_queryinvalidation_refreshreservationqueries",
         "api_queryinvalidation_refreshhotelqueries",
         "api_queryinvalidation_validhotelid"
@@ -3185,14 +3215,16 @@
       "entryPointId": "protected_settingsconnectionspage_getprovidererrormessage",
       "path": [
         "protected_settingsconnectionspage_getprovidererrormessage",
-        "protected_settingsconnectionspage_geterrormessage"
+        "protected_settingsconnectionspage_geterrormessage",
+        "protected_settingsconnectionspage_getprovidermessage"
       ],
       "qualifiedPath": [
         "protected_settingsconnectionspage_getprovidererrormessage",
-        "protected_settingsconnectionspage_geterrormessage"
+        "protected_settingsconnectionspage_geterrormessage",
+        "protected_settingsconnectionspage_getprovidermessage"
       ],
       "depth": 1,
-      "nodeCount": 2,
+      "nodeCount": 3,
       "fileCount": 1,
       "files": [
         "frontend/src/views/protected/SettingsConnectionsPage.tsx"
@@ -4145,18 +4177,20 @@
       "entryPointId": "state_session_shouldrestoreinitialsession",
       "path": [
         "state_session_shouldrestoreinitialsession",
+        "state_session_isguestreconfirmationpath",
         "state_session_ismasteradminpath",
         "state_session_issessionrecoveryloginpath",
         "state_session_readstoredcsrftoken"
       ],
       "qualifiedPath": [
         "state_session_shouldrestoreinitialsession",
+        "state_session_isguestreconfirmationpath",
         "state_session_ismasteradminpath",
         "state_session_issessionrecoveryloginpath",
         "state_session_readstoredcsrftoken"
       ],
       "depth": 1,
-      "nodeCount": 4,
+      "nodeCount": 5,
       "fileCount": 1,
       "files": [
         "frontend/src/state/session.tsx"
@@ -4204,30 +4238,6 @@
       "fileCount": 1,
       "files": [
         "app/api/auth.py"
-      ],
-      "criticality": 0.41,
-      "warnings": []
-    },
-    {
-      "id": "flow:api_queryinvalidation_updatereservationcachefromcommittedpatch",
-      "name": "updateReservationCacheFromCommittedPatch",
-      "entryPoint": "api_queryinvalidation_updatereservationcachefromcommittedpatch",
-      "entryPointId": "api_queryinvalidation_updatereservationcachefromcommittedpatch",
-      "path": [
-        "api_queryinvalidation_updatereservationcachefromcommittedpatch",
-        "api_queryinvalidation_invalidatequeriesinbackground",
-        "api_queryinvalidation_validhotelid"
-      ],
-      "qualifiedPath": [
-        "api_queryinvalidation_updatereservationcachefromcommittedpatch",
-        "api_queryinvalidation_invalidatequeriesinbackground",
-        "api_queryinvalidation_validhotelid"
-      ],
-      "depth": 1,
-      "nodeCount": 3,
-      "fileCount": 1,
-      "files": [
-        "frontend/src/api/queryInvalidation.ts"
       ],
       "criticality": 0.41,
       "warnings": []
@@ -5014,6 +5024,32 @@
         "app/services/permission_service.py"
       ],
       "criticality": 0.3683,
+      "warnings": []
+    },
+    {
+      "id": "flow:services_reservation_reconfirmation_service_parse_token",
+      "name": "parse_token",
+      "entryPoint": "services_reservation_reconfirmation_service_parse_token",
+      "entryPointId": "services_reservation_reconfirmation_service_parse_token",
+      "path": [
+        "services_reservation_reconfirmation_service_parse_token",
+        "services_reservation_reconfirmation_service_reconfirmationerror",
+        "services_reservation_reconfirmation_service_signature",
+        "services_reservation_reconfirmation_service_secret"
+      ],
+      "qualifiedPath": [
+        "services_reservation_reconfirmation_service_parse_token",
+        "services_reservation_reconfirmation_service_reconfirmationerror",
+        "services_reservation_reconfirmation_service_signature",
+        "services_reservation_reconfirmation_service_secret"
+      ],
+      "depth": 2,
+      "nodeCount": 4,
+      "fileCount": 1,
+      "files": [
+        "app/services/reservation_reconfirmation_service.py"
+      ],
+      "criticality": 0.3575,
       "warnings": []
     },
     {
@@ -17369,6 +17405,32 @@
       "warnings": []
     },
     {
+      "id": "flow:api_public_reconfirmation_answer_reconfirmation",
+      "name": "answer_reconfirmation",
+      "entryPoint": "api_public_reconfirmation_answer_reconfirmation",
+      "entryPointId": "api_public_reconfirmation_answer_reconfirmation",
+      "path": [
+        "api_public_reconfirmation_answer_reconfirmation",
+        "api_public_reconfirmation_load",
+        "api_public_reconfirmation_read",
+        "api_public_reconfirmation_publicreconfirmationread"
+      ],
+      "qualifiedPath": [
+        "api_public_reconfirmation_answer_reconfirmation",
+        "api_public_reconfirmation_load",
+        "api_public_reconfirmation_read",
+        "api_public_reconfirmation_publicreconfirmationread"
+      ],
+      "depth": 2,
+      "nodeCount": 4,
+      "fileCount": 1,
+      "files": [
+        "app/api/public_reconfirmation.py"
+      ],
+      "criticality": 0.17,
+      "warnings": []
+    },
+    {
       "id": "flow:services_allocation_policy_service_apply_policy_suggestion",
       "name": "apply_policy_suggestion",
       "entryPoint": "services_allocation_policy_service_apply_policy_suggestion",
@@ -20399,6 +20461,32 @@
       "warnings": []
     },
     {
+      "id": "flow:api_public_reconfirmation_read_reconfirmation",
+      "name": "read_reconfirmation",
+      "entryPoint": "api_public_reconfirmation_read_reconfirmation",
+      "entryPointId": "api_public_reconfirmation_read_reconfirmation",
+      "path": [
+        "api_public_reconfirmation_read_reconfirmation",
+        "api_public_reconfirmation_load",
+        "api_public_reconfirmation_read",
+        "api_public_reconfirmation_publicreconfirmationread"
+      ],
+      "qualifiedPath": [
+        "api_public_reconfirmation_read_reconfirmation",
+        "api_public_reconfirmation_load",
+        "api_public_reconfirmation_read",
+        "api_public_reconfirmation_publicreconfirmationread"
+      ],
+      "depth": 2,
+      "nodeCount": 4,
+      "fileCount": 1,
+      "files": [
+        "app/api/public_reconfirmation.py"
+      ],
+      "criticality": 0.17,
+      "warnings": []
+    },
+    {
       "id": "flow:api_tariff_recommendations_read_settings",
       "name": "read_settings",
       "entryPoint": "api_tariff_recommendations_read_settings",
@@ -20486,6 +20574,32 @@
       "fileCount": 1,
       "files": [
         "app/services/guest_room_avoidance_service.py"
+      ],
+      "criticality": 0.17,
+      "warnings": []
+    },
+    {
+      "id": "flow:services_reservation_reconfirmation_service_record_response",
+      "name": "record_response",
+      "entryPoint": "services_reservation_reconfirmation_service_record_response",
+      "entryPointId": "services_reservation_reconfirmation_service_record_response",
+      "path": [
+        "services_reservation_reconfirmation_service_record_response",
+        "services_reservation_reconfirmation_service_can_respond",
+        "services_reservation_reconfirmation_service_reconfirmationerror",
+        "services_reservation_reconfirmation_service_status_value"
+      ],
+      "qualifiedPath": [
+        "services_reservation_reconfirmation_service_record_response",
+        "services_reservation_reconfirmation_service_can_respond",
+        "services_reservation_reconfirmation_service_reconfirmationerror",
+        "services_reservation_reconfirmation_service_status_value"
+      ],
+      "depth": 2,
+      "nodeCount": 4,
+      "fileCount": 1,
+      "files": [
+        "app/services/reservation_reconfirmation_service.py"
       ],
       "criticality": 0.17,
       "warnings": []
@@ -23876,6 +23990,32 @@
       "fileCount": 1,
       "files": [
         "frontend/src/components/RateEditorGrid.tsx"
+      ],
+      "criticality": 0.16,
+      "warnings": []
+    },
+    {
+      "id": "flow:public_reconfirmationpage_reconfirmationpage",
+      "name": "ReconfirmationPage",
+      "entryPoint": "public_reconfirmationpage_reconfirmationpage",
+      "entryPointId": "public_reconfirmationpage_reconfirmationpage",
+      "path": [
+        "public_reconfirmationpage_reconfirmationpage",
+        "public_reconfirmationpage_answersummary",
+        "public_reconfirmationpage_closedmessage",
+        "public_reconfirmationpage_formatday"
+      ],
+      "qualifiedPath": [
+        "public_reconfirmationpage_reconfirmationpage",
+        "public_reconfirmationpage_answersummary",
+        "public_reconfirmationpage_closedmessage",
+        "public_reconfirmationpage_formatday"
+      ],
+      "depth": 1,
+      "nodeCount": 4,
+      "fileCount": 1,
+      "files": [
+        "frontend/src/views/public/ReconfirmationPage.tsx"
       ],
       "criticality": 0.16,
       "warnings": []

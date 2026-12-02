@@ -73,6 +73,7 @@ import ConfirmDialog from "./ConfirmDialog";
 import TemporaryCancelPermissionRequest from "./TemporaryCancelPermissionRequest";
 import { RestrictionOverrideModal } from "./RestrictionOverrideModal";
 import { ReservationGuestArrivalPanel } from "./ReservationGuestArrivalPanel";
+import { ReservationReconfirmationPanel } from "./ReservationReconfirmationPanel";
 import { CompanyTermsReviewPanel } from "./CompanyTermsReviewPanel";
 
 type CheckinCaptureForm = {
@@ -1640,6 +1641,11 @@ export function ReservationDetailDrawer({ reservationId, onClose }: Props) {
               <ReservationGuestArrivalPanel
                 reservation={reservation}
                 canCheckIn={permissionsKnown && hasPermission("checkin:perform")}
+              />
+
+              <ReservationReconfirmationPanel
+                reservation={reservation}
+                canSend={permissionsKnown && hasPermission("reservation:update")}
               />
 
               {reservation.company_id && canReviewCompanyTerms ? (

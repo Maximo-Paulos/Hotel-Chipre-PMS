@@ -157,6 +157,10 @@ class ReservationRead(BaseModel):
     num_children: int
     notes: Optional[str]
     arrival_time_hint: Optional[str] = None
+    reconfirmation_sent_at: Optional[datetime] = None
+    reconfirmation_response: Optional[str] = None
+    reconfirmation_responded_at: Optional[datetime] = None
+    reconfirmation_note: Optional[str] = None
     reservation_comment: Optional[str] = None
     company_extension_request_pending: bool = False
     company_extension_request_note: Optional[str] = None
@@ -276,6 +280,13 @@ class ReservationUpdate(BaseModel):
     @classmethod
     def normalize_reservation_comment(cls, value: object) -> str | None:
         return _normalize_reservation_comment(value)
+
+
+class ReservationReconfirmationLinkRead(BaseModel):
+    url: str
+    message: str
+    whatsapp_url: Optional[str] = None
+    sent_at: datetime
 
 
 class ReservationNoShowRequest(BaseModel):

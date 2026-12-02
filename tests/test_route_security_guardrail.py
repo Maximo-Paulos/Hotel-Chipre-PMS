@@ -39,6 +39,7 @@ PUBLIC_ALLOWLIST = (
     PublicRoute("/redoc", "OpenAPI UI; schema metadata only, no tenant data."),
     PublicRoute("/api/auth/*", "Authentication bootstrap flows are unauthenticated by design."),
     PublicRoute("/api/public/inquiries", "Public marketing inquiry capture validates consent, honeypot, and rate limits."),
+    PublicRoute("/api/public/reconfirmations/*", "Guest arrival reconfirmation is protected by an HMAC-signed, expiring reservation token and a per-reservation rate limit."),
     PublicRoute("/api/invitations/*", "Invitation accept/preview is protected by signed invitation tokens."),
     PublicRoute("/api/integrations/oauth/*/callback", "OAuth provider callback is protected by signed OAuth state."),
     PublicRoute("/api/webhooks/booking/*", "OTA machine webhook; scoped by hotel id and stored webhook secret."),
