@@ -34,6 +34,7 @@ from app.schemas.reservation import (
     ReservationExtensionResponse,
     ReservationNoShowRequest,
     ReservationRead,
+    ReservationReconfirmationLinkRead,
     ReservationUpdate,
 )
 from app.schemas.ota_manual import ManualOTAReservationCreate
@@ -188,6 +189,7 @@ from app.services.company_reservation_terms_service import (
     review_company_reservation_terms,
 )
 from app.services import audit_log_service
+from app.services import reservation_reconfirmation_service as reconfirmation
 from app.services.temporary_action_grant_service import (
     TemporaryGrantActor,
     TemporaryGrantError,
@@ -1642,6 +1644,37 @@ def mark_no_show(
         if isinstance(e, ReservationVersionConflict):
             raise HTTPException(status_code=409, detail=str(e)) from e
         raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.post("/{reservation_id}/reconfirmation-link", response_model=ReservationReconfirmationLinkRead)
+def create_reconfirmation_link(
+    reservation_id: int,
+    db: Session = Depends(get_db),
+    context: AuthContext = Depends(require_permission(PERMISSION_RESERVATION_UPDATE)),
+):
+    """Signed guest link + WhatsApp text. Sending is done by staff (wa.me), not by the PMS."""
+    r = get_reservation_by_id(db, reservation_id, context.hotel_id, for_update=True)
+    if not r:
+        raise HTTPException(status_code=404, detail="No se encontró la reserva.")
+    if not reconfirmation.can_respond(r):
+        raise HTTPException(status_code=409, detail="La reserva no está pendiente de llegada.")
+    hotel = db.query(HotelConfiguration).filter(HotelConfiguration.id == context.hotel_id).first()
+    url = reconfirmation.guest_url(reconfirmation.issue_token(r))
+    message = reconfirmation.whatsapp_message(
+        hotel_name=(hotel.hotel_name if hotel else None) or "el hotel",
+        guest_first_name=r.guest.first_name if r.guest else None,
+        check_in=r.check_in_date,
+        url=url,
+    )
+    reconfirmation.mark_sent(db, r, actor_user_id=context.user_id)
+    db.commit()
+    db.refresh(r)
+    return ReservationReconfirmationLinkRead(
+        url=url,
+        message=message,
+        whatsapp_url=reconfirmation.whatsapp_url(r.guest.phone if r.guest else None, message),
+        sent_at=r.reconfirmation_sent_at,
+    )
 
 
 @router.post("/{reservation_id}/date-change", response_model=ReservationDateChangeResponse)

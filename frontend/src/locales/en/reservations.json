@@ -375,6 +375,25 @@
       "partialCheckInDone": "Partial check-in registered.",
       "checkOutDone": "Check-out registered.",
       "cancelled": "Reservation cancelled."
+    },
+    "reconfirmation": {
+      "title": "Arrival reconfirmation",
+      "notSent": "Not sent yet.",
+      "sentNoAnswer": "Sent on {{date}}. No answer yet.",
+      "arriving": "Confirmed they are coming.",
+      "arrivingAt": "Confirmed they arrive at {{time}}.",
+      "changeRequested": "Asked to change the dates. Message them with other options.",
+      "cancelRequested": "Asked to cancel. Cancel from the reservation actions so the policy applies.",
+      "answeredAt": "Answered on {{date}}.",
+      "note": "Guest message: {{note}}",
+      "prepare": "Prepare message",
+      "prepareAgain": "Prepare again",
+      "preparing": "Preparing…",
+      "openWhatsapp": "Open WhatsApp",
+      "copy": "Copy message",
+      "copied": "Copied",
+      "noPhone": "The guest has no phone on file: copy the message and send it another way.",
+      "failed": "Could not prepare the message."
     }
   },
   "otaModal": {

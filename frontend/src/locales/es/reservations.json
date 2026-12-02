@@ -375,6 +375,25 @@
       "partialCheckInDone": "Check-in parcial registrado.",
       "checkOutDone": "Check-out registrado.",
       "cancelled": "Reserva cancelada."
+    },
+    "reconfirmation": {
+      "title": "Reconfirmación de llegada",
+      "notSent": "Todavía no se envió.",
+      "sentNoAnswer": "Enviada el {{date}}. Sin respuesta todavía.",
+      "arriving": "Confirmó que llega.",
+      "arrivingAt": "Confirmó que llega a las {{time}}.",
+      "changeRequested": "Pidió cambiar la fecha. Escribile para ofrecerle otras.",
+      "cancelRequested": "Pidió cancelar. Cancelá desde las acciones de la reserva para aplicar la política.",
+      "answeredAt": "Respondió el {{date}}.",
+      "note": "Mensaje del huésped: {{note}}",
+      "prepare": "Preparar mensaje",
+      "prepareAgain": "Volver a preparar",
+      "preparing": "Preparando…",
+      "openWhatsapp": "Abrir WhatsApp",
+      "copy": "Copiar mensaje",
+      "copied": "Copiado",
+      "noPhone": "El huésped no tiene teléfono cargado: copiá el mensaje y mandalo por otro medio.",
+      "failed": "No se pudo preparar el mensaje."
     }
   },
   "otaModal": {

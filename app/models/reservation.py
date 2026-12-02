@@ -252,6 +252,13 @@ class Reservation(Base):
     pre_check_in_at = Column(DateTime, nullable=True)   # v72 §7.2: timestamp of pre-finalization
     checkin_reservation_status_policy_snapshot = Column(String(32), nullable=True)
     arrival_time_hint = Column(String(80), nullable=True)
+    # Pre-arrival reconfirmation: staff sends a signed link (WhatsApp) and the
+    # guest answers arriving / change_requested / cancel_requested. Requests are
+    # never applied automatically; reception acts on them with the usual flows.
+    reconfirmation_sent_at = Column(DateTime, nullable=True)
+    reconfirmation_response = Column(String(20), nullable=True)
+    reconfirmation_responded_at = Column(DateTime, nullable=True)
+    reconfirmation_note = Column(String(300), nullable=True)
 
     # Financial
     total_amount = Column(Numeric(12, 2), nullable=False, default=0)
@@ -448,6 +455,10 @@ class Reservation(Base):
         CheckConstraint("check_out_date > check_in_date", name="ck_reservation_dates"),
         CheckConstraint("total_amount >= 0", name="ck_reservation_total_positive"),
         CheckConstraint("amount_paid >= 0", name="ck_reservation_paid_positive"),
+        CheckConstraint(
+            "reconfirmation_response IS NULL OR reconfirmation_response IN ('arriving', 'change_requested', 'cancel_requested')",
+            name="ck_reservation_reconfirmation_response",
+        ),
         CheckConstraint("external_paid_amount >= 0", name="ck_reservation_external_paid_nonnegative"),
         CheckConstraint("subtotal_amount >= 0", name="ck_reservation_subtotal_positive"),
         CheckConstraint("tax_amount >= 0", name="ck_reservation_tax_positive"),
