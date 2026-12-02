@@ -211,6 +211,27 @@
       "currencyHint": "Choose another currency to see the exchange rate and load the suggested amount into the editable field.",
       "companyChargesCurrencyRequired": "Company charges must be collected in {{currency}} from this panel. Select that currency to continue."
     },
+    "transferDeposit": {
+      "title": "Deposit by bank transfer",
+      "depositDue": "Deposit due:",
+      "balanceDue": "Balance due:",
+      "proofPending": "Receipt for {{amount}} to review",
+      "viewProof": "View receipt",
+      "approve": "Approve and record payment",
+      "reject": "Reject",
+      "rejectReason": "Reason (visible to staff)",
+      "confirmReject": "Confirm rejection",
+      "proofOpenFailed": "Could not open the receipt.",
+      "reviewFailed": "Could not save the review.",
+      "prepare": "Prepare message with the account",
+      "prepareAgain": "Prepare again",
+      "preparing": "Preparing…",
+      "openWhatsapp": "Open WhatsApp",
+      "copy": "Copy message",
+      "copied": "Copied",
+      "noPhone": "The guest has no phone on file: copy the message and send it another way.",
+      "failed": "Could not prepare the message."
+    },
     "companyDocuments": {
       "title": "Company documents",
       "loading": "Loading documents...",

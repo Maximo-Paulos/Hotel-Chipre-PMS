@@ -15,6 +15,7 @@ from app.services.timezones import normalize_timezone
 
 SUPPORTED_CURRENCIES = {c.upper() for c in OTHER_CURRENCIES} | {"ARS", "USD"}
 _LOCAL_TIME_PATTERN = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
+_BANK_ALIAS_PATTERN = re.compile(r"^[A-Za-z0-9.\-]{6,20}$")
 
 
 class HotelInterfaceLanguageRead(BaseModel):
@@ -47,6 +48,10 @@ class HotelConfigRead(BaseModel):
     enable_credit_card: bool
     enable_debit_card: bool
     enable_bank_transfer: bool
+    bank_transfer_alias: Optional[str] = None
+    bank_transfer_cbu: Optional[str] = None
+    bank_transfer_holder: Optional[str] = None
+    bank_transfer_bank: Optional[str] = None
     free_cancellation_hours: int
     cancellation_penalty_percentage: float
     allow_cancellation_after_checkin: bool
@@ -105,6 +110,10 @@ class HotelConfigUpdate(BaseModel):
     enable_credit_card: Optional[bool] = None
     enable_debit_card: Optional[bool] = None
     enable_bank_transfer: Optional[bool] = None
+    bank_transfer_alias: Optional[str] = None
+    bank_transfer_cbu: Optional[str] = None
+    bank_transfer_holder: Optional[str] = Field(default=None, max_length=120)
+    bank_transfer_bank: Optional[str] = Field(default=None, max_length=80)
     free_cancellation_hours: Optional[int] = Field(default=None, ge=0)
     cancellation_penalty_percentage: Optional[float] = Field(default=None, ge=0, le=100)
     allow_cancellation_after_checkin: Optional[bool] = None
@@ -243,6 +252,44 @@ class HotelConfigUpdate(BaseModel):
             raise ValueError("Los datos fiscales deben ser texto")
         cleaned = value.strip()
         return cleaned or None
+
+    @field_validator("bank_transfer_holder", "bank_transfer_bank", mode="before")
+    @classmethod
+    def normalize_bank_text(cls, value: object) -> str | None:
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            raise ValueError("Los datos bancarios deben ser texto")
+        return value.strip() or None
+
+    @field_validator("bank_transfer_alias", mode="before")
+    @classmethod
+    def normalize_bank_alias(cls, value: object) -> str | None:
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            raise ValueError("El alias debe ser texto")
+        cleaned = value.strip()
+        if not cleaned:
+            return None
+        if not _BANK_ALIAS_PATTERN.fullmatch(cleaned):
+            raise ValueError("El alias tiene entre 6 y 20 caracteres: letras, números, puntos o guiones")
+        return cleaned
+
+    @field_validator("bank_transfer_cbu", mode="before")
+    @classmethod
+    def normalize_bank_cbu(cls, value: object) -> str | None:
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            raise ValueError("El CBU/CVU debe ser texto")
+        digits = re.sub(r"[\s-]", "", value)
+        if not digits:
+            return None
+        # ponytail: length check only; add the BCRA check digits if typos show up in practice.
+        if not digits.isdigit() or len(digits) != 22:
+            raise ValueError("El CBU/CVU tiene 22 números")
+        return digits
 
     @field_validator("check_in_time", "check_out_time", mode="before")
     @classmethod

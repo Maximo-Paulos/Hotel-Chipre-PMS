@@ -38,6 +38,10 @@ export type HotelConfig = {
   enable_credit_card: boolean;
   enable_debit_card: boolean;
   enable_bank_transfer: boolean;
+  bank_transfer_alias?: string | null;
+  bank_transfer_cbu?: string | null;
+  bank_transfer_holder?: string | null;
+  bank_transfer_bank?: string | null;
   enable_booking_sync: boolean;
   enable_expedia_sync: boolean;
   enable_despegar_sync: boolean;

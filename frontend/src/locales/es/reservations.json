@@ -211,6 +211,27 @@
       "currencyHint": "Al elegir otra moneda, la cotización y el monto sugerido se cargan en el campo editable.",
       "companyChargesCurrencyRequired": "Los cargos de empresa se cobran en {{currency}} desde este panel. Elegí esa moneda para continuar."
     },
+    "transferDeposit": {
+      "title": "Seña por transferencia",
+      "depositDue": "Seña pendiente:",
+      "balanceDue": "Saldo pendiente:",
+      "proofPending": "Comprobante por {{amount}} para revisar",
+      "viewProof": "Ver comprobante",
+      "approve": "Aprobar y registrar pago",
+      "reject": "Rechazar",
+      "rejectReason": "Motivo (lo ve el equipo)",
+      "confirmReject": "Confirmar rechazo",
+      "proofOpenFailed": "No se pudo abrir el comprobante.",
+      "reviewFailed": "No se pudo guardar la revisión.",
+      "prepare": "Preparar mensaje con el alias",
+      "prepareAgain": "Volver a preparar",
+      "preparing": "Preparando…",
+      "openWhatsapp": "Abrir WhatsApp",
+      "copy": "Copiar mensaje",
+      "copied": "Copiado",
+      "noPhone": "El huésped no tiene teléfono cargado: copiá el mensaje y mandalo por otro medio.",
+      "failed": "No se pudo preparar el mensaje."
+    },
     "companyDocuments": {
       "title": "Documentación de la empresa",
       "loading": "Cargando documentos...",
