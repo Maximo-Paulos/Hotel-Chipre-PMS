@@ -1,8 +1,8 @@
 # Inventario OpenAPI
 
-Generado: 2026-11-09T19:36:53.141117+00:00
-Commit: `6139bb5c778ed7a3d110f04b94f971cc2286dcdc`
+Generado: 2026-12-02T21:45:04.566876+00:00
+Commit: `11686c7f7686a25729c691b1236ed51c8610a490`
 
-Contrato generado desde `app.main:app`: **492 paths**, **576 operaciones**.
+Contrato generado desde `app.main:app`: **497 paths**, **582 operaciones**.
 
 El contrato completo está en [openapi.json](openapi.json). No editarlo a mano.
