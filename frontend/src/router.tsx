@@ -97,6 +97,9 @@ const AcceptInvitationPage = lazy(() =>
 const VerifyEmailPage = lazy(() =>
   import("./views/public/VerifyEmailPage").then((m) => ({ default: m.VerifyEmailPage }))
 );
+const ReconfirmationPage = lazy(() =>
+  import("./views/public/ReconfirmationPage").then((m) => ({ default: m.ReconfirmationPage }))
+);
 const TransferDepositPage = lazy(() =>
   import("./views/public/TransferDepositPage").then((m) => ({ default: m.TransferDepositPage }))
 );
@@ -504,6 +507,14 @@ const publicRoutes = [
     element: (
       <AppHostOnly>
         <VerifyEmailPage />
+      </AppHostOnly>
+    )
+  },
+  {
+    path: "/reconfirmar",
+    element: (
+      <AppHostOnly>
+        <ReconfirmationPage />
       </AppHostOnly>
     )
   }

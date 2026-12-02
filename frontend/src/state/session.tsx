@@ -131,13 +131,19 @@ const isMasterAdminPath = (): boolean => {
   return path === MASTER_ADMIN_PATH_PREFIX || path.startsWith(`${MASTER_ADMIN_PATH_PREFIX}/`);
 };
 
+// Guest pages (/reconfirmar, /pagar-sena) are opened by hotel guests from a
+// WhatsApp link: they never hold a staff session, so a restore would only 401.
+const GUEST_LINK_PATHS = new Set(["/reconfirmar", "/pagar-sena"]);
+const isGuestReconfirmationPath = (): boolean =>
+  typeof window !== "undefined" && GUEST_LINK_PATHS.has(window.location.pathname);
+
 const isSessionRecoveryLoginPath = (): boolean => {
   if (typeof window === "undefined" || window.location.pathname !== "/login") return false;
   return new URLSearchParams(window.location.search).get("sessionRecovery") === "1";
 };
 
 const shouldRestoreInitialSession = (): boolean => {
-  if (!isAppHostname() || isMasterAdminPath() || isSessionRecoveryLoginPath()) return false;
+  if (!isAppHostname() || isMasterAdminPath() || isGuestReconfirmationPath() || isSessionRecoveryLoginPath()) return false;
   // A fresh login page has no browser session to restore. Avoid blocking its
   // public form on a cross-origin refresh request that cannot succeed from a
   // preview hostname. Existing sessions persist CSRF state and still restore.

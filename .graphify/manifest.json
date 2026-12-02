@@ -1384,12 +1384,12 @@
     "hash": "5850ae0d93dcaa99a607e48fd8274b74"
   },
   "frontend/src/router.tsx": {
-    "mtime": 1796232502159.2766,
-    "hash": "b056de999e0bafeafa86ecd27e0291dc"
+    "mtime": 1796250150189.1377,
+    "hash": "417a07c8ceefdee50e98e0b2bf4754eb"
   },
   "frontend/src/state/session.tsx": {
-    "mtime": 1796232119449.1858,
-    "hash": "e52b3a0881c02939777c26d33b33d99c"
+    "mtime": 1796250158299.2742,
+    "hash": "c87e3ca31959e093632314f56c54eb90"
   },
   "frontend/src/ui/AppShell.tsx": {
     "mtime": 1796232119449.882,
@@ -1992,8 +1992,8 @@
     "hash": "3f9f4b0293fdcef5abdb6536dbf08b16"
   },
   "tests/test_route_security_guardrail.py": {
-    "mtime": 1796232119529.0725,
-    "hash": "2b4e3a9e964c4ee75de2c17163d8625c"
+    "mtime": 1796248467510.6821,
+    "hash": "e01d7b17025bfb73e80dade922060cb0"
   },
   "tests/test_runtime_security.py": {
     "mtime": 1796232119529.2178,
@@ -2764,28 +2764,28 @@
     "hash": "84364af62f8c6b7d15983dd02b1a18bf"
   },
   "knowledge/_generated/README.md": {
-    "mtime": 1796232119467.7917,
-    "hash": "7d8fe84cb139820d6205b4735a926e6f"
+    "mtime": 1796247905595.9224,
+    "hash": "20649df3b6ed8ab9b9b5256d35834f5a"
   },
   "knowledge/_generated/api-surface.md": {
-    "mtime": 1796232119467.8535,
-    "hash": "7a21ec7c2a3dea6eee06ae640ce4971c"
+    "mtime": 1796247904588.2124,
+    "hash": "5811f67d8ef4a21b3074171df87f3e9d"
   },
   "knowledge/_generated/cloud-surfaces.md": {
-    "mtime": 1796232119467.9731,
-    "hash": "f7301304c96b86b2f727729e05f3de4f"
+    "mtime": 1796247905578.4,
+    "hash": "43dcc3e5f4ee8ef85cf83fa3729670ec"
   },
   "knowledge/_generated/frontend-routes.md": {
-    "mtime": 1796232119468.0325,
-    "hash": "34202dbfacad19977c50e712082bf170"
+    "mtime": 1796247904606.3726,
+    "hash": "07702d5033fcb5a51f3c913e7c8a2794"
   },
   "knowledge/_generated/graphify-summary.md": {
-    "mtime": 1796232119468.1042,
-    "hash": "e13df03c07a7615bc8114a6a24d77257"
+    "mtime": 1796247905560.948,
+    "hash": "5d5445891f581a872955cc688e0250d2"
   },
   "knowledge/_generated/migration-head.md": {
-    "mtime": 1796232119468.263,
-    "hash": "ad4fc361e26a4476f2539b7e37b4f2b1"
+    "mtime": 1796247904894.0935,
+    "hash": "48169d447e397710cbe9f2f1b659c0da"
   },
   "qa/evidence/README.md": {
     "mtime": 1796232119471.8792,
@@ -7871,10 +7871,6 @@
     "mtime": 1796232119525.6987,
     "hash": "ac566b78e8a6caf95e43d9c6269a97ee"
   },
-  "alembic/versions/20261202_bank_transfer_deposit.py": {
-    "mtime": 1796232156961.8765,
-    "hash": "a3b34a3836444aa80de25d77f44708b6"
-  },
   "alembic/versions/20261202_reservation_reconfirmation.py": {
     "mtime": 1796232119170.0288,
     "hash": "ac1f39997dfc6de1ecc1da89f3d38d2e"
@@ -7883,17 +7879,9 @@
     "mtime": 1796232119180.8657,
     "hash": "b47ba54d54d5bf960ed05034a7bd221b"
   },
-  "app/api/transfer_deposits.py": {
-    "mtime": 1796232225268.5918,
-    "hash": "5a4b83476978c4ead97d2c1835e1c2bf"
-  },
   "app/services/reservation_reconfirmation_service.py": {
     "mtime": 1796232119218.4631,
     "hash": "4d35c80fa99069d9f215c630b861b1b3"
-  },
-  "app/services/transfer_deposit_service.py": {
-    "mtime": 1796232189423.8472,
-    "hash": "817610c3918eb32528f754650564bcdc"
   },
   "frontend/e2e/dashboard-quick-actions.spec.ts": {
     "mtime": 1796232119342.904,
@@ -7911,32 +7899,56 @@
     "mtime": 1796232119414.1143,
     "hash": "a9f7c17478e95f2625f2b5262cedbc34"
   },
-  "frontend/src/api/transferDeposits.ts": {
-    "mtime": 1796232371027.5393,
-    "hash": "212042fc282e4c7fb864087c2e0a0ca3"
-  },
   "frontend/src/components/ReservationReconfirmationPanel.tsx": {
     "mtime": 1796232119437.2786,
     "hash": "b9b3894b2bbb3b74559a92ab51cf7fd6"
+  },
+  "frontend/src/views/public/ReconfirmationPage.tsx": {
+    "mtime": 1796250144420.227,
+    "hash": "88e64ae06134483c093bea16f2c6d5f5"
+  },
+  "tests/test_reservation_reconfirmation.py": {
+    "mtime": 1796232119526.949,
+    "hash": "cbee9760b3d8a421e636214be9706a40"
+  },
+  "frontend/src/ui/REHEARSAL.md": {
+    "mtime": 1796232119450.3882,
+    "hash": "583a03a15d5757807c1fcc11544c29f8"
+  },
+  "alembic/versions/20261202_bank_transfer_deposit.py": {
+    "mtime": 1796232156961.8765,
+    "hash": "a3b34a3836444aa80de25d77f44708b6"
+  },
+  "app/api/transfer_deposits.py": {
+    "mtime": 1796232225268.5918,
+    "hash": "5a4b83476978c4ead97d2c1835e1c2bf"
+  },
+  "app/services/transfer_deposit_service.py": {
+    "mtime": 1796232189423.8472,
+    "hash": "817610c3918eb32528f754650564bcdc"
+  },
+  "frontend/src/api/transferDeposits.ts": {
+    "mtime": 1796232371027.5393,
+    "hash": "212042fc282e4c7fb864087c2e0a0ca3"
   },
   "frontend/src/components/ReservationTransferDepositPanel.tsx": {
     "mtime": 1796232403568.6113,
     "hash": "1f0becb7a4c5461ad3ee874e5f209b56"
   },
   "frontend/src/views/public/TransferDepositPage.tsx": {
-    "mtime": 1796233014959.7686,
-    "hash": "0e71a7f9ead17081deb6675455f73bfb"
-  },
-  "tests/test_reservation_reconfirmation.py": {
-    "mtime": 1796232119526.949,
-    "hash": "cbee9760b3d8a421e636214be9706a40"
+    "mtime": 1796250201485.1978,
+    "hash": "2b42a25568ca9138aecc422f85cdfbb8"
   },
   "tests/test_transfer_deposit.py": {
     "mtime": 1796232272035.649,
     "hash": "f19e2934f65fb051ba1440516ff3fbda"
   },
-  "frontend/src/ui/REHEARSAL.md": {
-    "mtime": 1796232119450.3882,
-    "hash": "583a03a15d5757807c1fcc11544c29f8"
+  "knowledge/00-control/20261202-backend-transfer-deposit.md": {
+    "mtime": 1796248486972.1477,
+    "hash": "93dd263ef19a4dee6101a12add5f218f"
+  },
+  "knowledge/00-control/20261202-reservation-reconfirmation-72h.md": {
+    "mtime": 1796250144420.316,
+    "hash": "e979b857a4b72de5a230a5a5681a0763"
   }
 }

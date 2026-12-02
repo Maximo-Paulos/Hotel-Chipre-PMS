@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T21:44:47.033Z",
+  "generatedAt": "2026-12-02T22:25:20.558Z",
   "graphPath": ".graphify/graph.json",
   "maxDepth": 15,
   "includeTests": false,
@@ -4201,18 +4201,20 @@
       "entryPointId": "state_session_shouldrestoreinitialsession",
       "path": [
         "state_session_shouldrestoreinitialsession",
+        "state_session_isguestreconfirmationpath",
         "state_session_ismasteradminpath",
         "state_session_issessionrecoveryloginpath",
         "state_session_readstoredcsrftoken"
       ],
       "qualifiedPath": [
         "state_session_shouldrestoreinitialsession",
+        "state_session_isguestreconfirmationpath",
         "state_session_ismasteradminpath",
         "state_session_issessionrecoveryloginpath",
         "state_session_readstoredcsrftoken"
       ],
       "depth": 1,
-      "nodeCount": 4,
+      "nodeCount": 5,
       "fileCount": 1,
       "files": [
         "frontend/src/state/session.tsx"
@@ -24128,6 +24130,32 @@
       "fileCount": 1,
       "files": [
         "frontend/src/components/RateEditorGrid.tsx"
+      ],
+      "criticality": 0.16,
+      "warnings": []
+    },
+    {
+      "id": "flow:public_reconfirmationpage_reconfirmationpage",
+      "name": "ReconfirmationPage",
+      "entryPoint": "public_reconfirmationpage_reconfirmationpage",
+      "entryPointId": "public_reconfirmationpage_reconfirmationpage",
+      "path": [
+        "public_reconfirmationpage_reconfirmationpage",
+        "public_reconfirmationpage_answersummary",
+        "public_reconfirmationpage_closedmessage",
+        "public_reconfirmationpage_formatday"
+      ],
+      "qualifiedPath": [
+        "public_reconfirmationpage_reconfirmationpage",
+        "public_reconfirmationpage_answersummary",
+        "public_reconfirmationpage_closedmessage",
+        "public_reconfirmationpage_formatday"
+      ],
+      "depth": 1,
+      "nodeCount": 4,
+      "fileCount": 1,
+      "files": [
+        "frontend/src/views/public/ReconfirmationPage.tsx"
       ],
       "criticality": 0.16,
       "warnings": []

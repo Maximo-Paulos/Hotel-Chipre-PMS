@@ -129,7 +129,7 @@ export function TransferDepositPage() {
             <h1 className="text-balance text-xl font-semibold text-slate-900">Este link no está disponible</h1>
             <p className="mt-2 text-pretty text-sm text-slate-600">
               {query.error instanceof ApiError && query.error.message
-                ? `${query.error.message}. `
+                ? `${query.error.message.replace(/\.+$/, "")}. `
                 : ""}
               Escribile al hotel por WhatsApp y te mandan uno nuevo.
             </p>

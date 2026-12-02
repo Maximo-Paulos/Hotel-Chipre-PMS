@@ -1,9 +1,9 @@
 # Rutas frontend
 
-Generado: 2026-12-02T21:45:04.589024+00:00
-Commit: `11686c7f7686a25729c691b1236ed51c8610a490`
+Generado: 2026-12-02T22:25:24.471659+00:00
+Commit: `4858156a910b228126421cded8277fae444dd0bb`
 
-Extraídas de `frontend/src/router.tsx` (85 rutas declaradas). El host determina si una ruta es app o marketing.
+Extraídas de `frontend/src/router.tsx` (86 rutas declaradas). El host determina si una ruta es app o marketing.
 
 - `/`
 - `analytics`
@@ -75,6 +75,7 @@ Extraídas de `frontend/src/router.tsx` (85 rutas declaradas). El host determina
 - `/invitations/accept`
 - `/accept-invitation`
 - `/verify-email`
+- `/reconfirmar`
 - `/dashboard`
 - `/huespedes`
 - `/reservas`

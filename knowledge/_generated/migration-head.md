@@ -1,7 +1,7 @@
 # Alembic head
 
-Generado: 2026-12-02T21:45:04.874164+00:00
-Commit: `11686c7f7686a25729c691b1236ed51c8610a490`
+Generado: 2026-12-02T22:25:24.737214+00:00
+Commit: `4858156a910b228126421cded8277fae444dd0bb`
 
 ```text
 20261202_bank_transfer_deposit (head)
