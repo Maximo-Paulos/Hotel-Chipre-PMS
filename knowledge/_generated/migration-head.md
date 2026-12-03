@@ -1,9 +1,9 @@
 # Alembic head
 
-Generado: 2026-11-09T19:36:53.327728+00:00
-Commit: `6139bb5c778ed7a3d110f04b94f971cc2286dcdc`
+Generado: 2026-12-02T22:25:24.737214+00:00
+Commit: `4858156a910b228126421cded8277fae444dd0bb`
 
 ```text
-20261108_queue_manual_allocation_runs (head)
+20261202_bank_transfer_deposit (head)
 ```
 Fuente: `alembic.ini` y `alembic/versions/`.

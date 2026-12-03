@@ -1049,6 +1049,55 @@ export function SettingsHotelPage() {
                   </label>
                 ))}
               </div>
+              {form.enable_bank_transfer ? (
+                <div className="mt-4 border-t border-slate-200 pt-4" data-testid="bank-transfer-account">
+                  <h4 className="text-sm font-semibold text-slate-800">Cuenta para recibir transferencias</h4>
+                  <p className="mt-1 text-pretty text-xs text-slate-500">
+                    Se muestra al huésped en el link de seña por transferencia. Con el alias o el CBU/CVU alcanza.
+                  </p>
+                  <div className="mt-3 grid gap-3 md:grid-cols-2">
+                    <label className="text-sm font-semibold text-slate-700">
+                      Alias
+                      <input
+                        maxLength={20}
+                        value={form.bank_transfer_alias ?? ""}
+                        onChange={(event) => handleChange("bank_transfer_alias", event.target.value || null)}
+                        className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                        autoCapitalize="none"
+                        spellCheck={false}
+                      />
+                    </label>
+                    <label className="text-sm font-semibold text-slate-700">
+                      CBU / CVU
+                      <input
+                        maxLength={26}
+                        value={form.bank_transfer_cbu ?? ""}
+                        onChange={(event) => handleChange("bank_transfer_cbu", event.target.value || null)}
+                        className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm tabular-nums"
+                        inputMode="numeric"
+                      />
+                    </label>
+                    <label className="text-sm font-semibold text-slate-700">
+                      Titular de la cuenta
+                      <input
+                        maxLength={120}
+                        value={form.bank_transfer_holder ?? ""}
+                        onChange={(event) => handleChange("bank_transfer_holder", event.target.value || null)}
+                        className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                      />
+                    </label>
+                    <label className="text-sm font-semibold text-slate-700">
+                      Banco o billetera
+                      <input
+                        maxLength={80}
+                        value={form.bank_transfer_bank ?? ""}
+                        onChange={(event) => handleChange("bank_transfer_bank", event.target.value || null)}
+                        className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                      />
+                    </label>
+                  </div>
+                </div>
+              ) : null}
             </div>
           )}
 

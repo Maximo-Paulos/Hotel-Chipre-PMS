@@ -1,7 +1,7 @@
 # Superficies cloud
 
-Generado: 2026-11-09T19:36:53.908699+00:00
-Commit: `6139bb5c778ed7a3d110f04b94f971cc2286dcdc`
+Generado: 2026-12-02T22:25:25.286360+00:00
+Commit: `4858156a910b228126421cded8277fae444dd0bb`
 
 ## canonical
 

@@ -5645,6 +5645,81 @@
         }
       }
     },
+    "/api/reservations/{reservation_id}/reconfirmation-link": {
+      "post": {
+        "tags": [
+          "Reservations"
+        ],
+        "summary": "Create Reconfirmation Link",
+        "description": "Signed guest link + WhatsApp text. Sending is done by staff (wa.me), not by the PMS.",
+        "operationId": "create_reconfirmation_link_api_reservations__reservation_id__reconfirmation_link_post",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Reservation Id"
+            }
+          },
+          {
+            "name": "x-hotel-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Hotel-Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservationReconfirmationLinkRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/reservations/{reservation_id}/date-change": {
       "post": {
         "tags": [
@@ -15832,6 +15907,175 @@
         }
       }
     },
+    "/api/reservations/{reservation_id}/transfer-deposit-link": {
+      "post": {
+        "tags": [
+          "Transfer deposits"
+        ],
+        "summary": "Create Transfer Deposit Link",
+        "description": "Signed guest link + WhatsApp text. Staff sends it from their own WhatsApp (wa.me).",
+        "operationId": "create_transfer_deposit_link_api_reservations__reservation_id__transfer_deposit_link_post",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Reservation Id"
+            }
+          },
+          {
+            "name": "x-hotel-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Hotel-Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferDepositLinkRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/transfer-deposits/{token}": {
+      "get": {
+        "tags": [
+          "Transfer deposits"
+        ],
+        "summary": "Read Transfer Deposit",
+        "operationId": "read_transfer_deposit_api_public_transfer_deposits__token__get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicTransferDepositRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/transfer-deposits/{token}/proof": {
+      "post": {
+        "tags": [
+          "Transfer deposits"
+        ],
+        "summary": "Upload Transfer Proof",
+        "operationId": "upload_transfer_proof_api_public_transfer_deposits__token__proof_post",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicProofUpload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicTransferDepositRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/payment-surcharges": {
       "get": {
         "tags": [
@@ -17878,6 +18122,98 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PublicInquiryAccepted"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/reconfirmations/{token}": {
+      "get": {
+        "tags": [
+          "Public Reconfirmation"
+        ],
+        "summary": "Read Reconfirmation",
+        "operationId": "read_reconfirmation_api_public_reconfirmations__token__get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicReconfirmationRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Public Reconfirmation"
+        ],
+        "summary": "Answer Reconfirmation",
+        "operationId": "answer_reconfirmation_api_public_reconfirmations__token__post",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicReconfirmationAnswer"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicReconfirmationRead"
                 }
               }
             }
@@ -55122,6 +55458,50 @@
             "type": "boolean",
             "title": "Enable Bank Transfer"
           },
+          "bank_transfer_alias": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Transfer Alias"
+          },
+          "bank_transfer_cbu": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Transfer Cbu"
+          },
+          "bank_transfer_holder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Transfer Holder"
+          },
+          "bank_transfer_bank": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Transfer Bank"
+          },
           "free_cancellation_hours": {
             "type": "integer",
             "title": "Free Cancellation Hours"
@@ -55626,6 +56006,52 @@
               }
             ],
             "title": "Enable Bank Transfer"
+          },
+          "bank_transfer_alias": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Transfer Alias"
+          },
+          "bank_transfer_cbu": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Transfer Cbu"
+          },
+          "bank_transfer_holder": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Transfer Holder"
+          },
+          "bank_transfer_bank": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Transfer Bank"
           },
           "free_cancellation_hours": {
             "anyOf": [
@@ -65603,6 +66029,56 @@
         ],
         "title": "PublicAvailabilityResponse"
       },
+      "PublicBankAccount": {
+        "properties": {
+          "alias": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alias"
+          },
+          "cbu": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cbu"
+          },
+          "holder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Holder"
+          },
+          "bank": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank"
+          }
+        },
+        "type": "object",
+        "title": "PublicBankAccount"
+      },
       "PublicCategoryRead": {
         "properties": {
           "id": {
@@ -66235,6 +66711,69 @@
         ],
         "title": "PublicPricingResponse"
       },
+      "PublicProofRead": {
+        "properties": {
+          "amount": {
+            "type": "string",
+            "title": "Amount"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "amount",
+          "status",
+          "created_at"
+        ],
+        "title": "PublicProofRead"
+      },
+      "PublicProofUpload": {
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Amount"
+          },
+          "image_base64": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Image Base64"
+          },
+          "original_filename": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Filename"
+          }
+        },
+        "type": "object",
+        "required": [
+          "amount",
+          "image_base64"
+        ],
+        "title": "PublicProofUpload"
+      },
       "PublicRateQuote": {
         "properties": {
           "status": {
@@ -66312,6 +66851,127 @@
           "quote_token"
         ],
         "title": "PublicRateQuote"
+      },
+      "PublicReconfirmationAnswer": {
+        "properties": {
+          "response": {
+            "type": "string",
+            "enum": [
+              "arriving",
+              "change_requested",
+              "cancel_requested"
+            ],
+            "title": "Response"
+          },
+          "arrival_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Arrival Time"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "response"
+        ],
+        "title": "PublicReconfirmationAnswer"
+      },
+      "PublicReconfirmationRead": {
+        "properties": {
+          "hotel_name": {
+            "type": "string",
+            "title": "Hotel Name"
+          },
+          "guest_first_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guest First Name"
+          },
+          "check_in_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Check In Date"
+          },
+          "check_out_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Check Out Date"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "can_respond": {
+            "type": "boolean",
+            "title": "Can Respond"
+          },
+          "response": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response"
+          },
+          "responded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Responded At"
+          },
+          "arrival_time_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Arrival Time Hint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hotel_name",
+          "check_in_date",
+          "check_out_date",
+          "status",
+          "can_respond"
+        ],
+        "title": "PublicReconfirmationRead"
       },
       "PublicReservationCreate": {
         "properties": {
@@ -66880,6 +67540,80 @@
         ],
         "title": "PublicReservationStatusRead",
         "description": "Read-only reservation/payment status for the public API (v72 §16).\n\nScoped to the API key's hotel. Exposes only the queried reservation's own\nstate — never other guests' data."
+      },
+      "PublicTransferDepositRead": {
+        "properties": {
+          "hotel_name": {
+            "type": "string",
+            "title": "Hotel Name"
+          },
+          "guest_first_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guest First Name"
+          },
+          "check_in_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Check In Date"
+          },
+          "check_out_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Check Out Date"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "amount_due": {
+            "type": "string",
+            "title": "Amount Due"
+          },
+          "is_deposit": {
+            "type": "boolean",
+            "title": "Is Deposit"
+          },
+          "can_pay": {
+            "type": "boolean",
+            "title": "Can Pay"
+          },
+          "account": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicBankAccount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "proofs": {
+            "items": {
+              "$ref": "#/components/schemas/PublicProofRead"
+            },
+            "type": "array",
+            "title": "Proofs",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "hotel_name",
+          "check_in_date",
+          "check_out_date",
+          "currency",
+          "amount_due",
+          "is_deposit",
+          "can_pay"
+        ],
+        "title": "PublicTransferDepositRead"
       },
       "PushSubscriptionRegisterRequest": {
         "properties": {
@@ -69120,6 +69854,52 @@
               }
             ],
             "title": "Arrival Time Hint"
+          },
+          "reconfirmation_sent_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reconfirmation Sent At"
+          },
+          "reconfirmation_response": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reconfirmation Response"
+          },
+          "reconfirmation_responded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reconfirmation Responded At"
+          },
+          "reconfirmation_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reconfirmation Note"
           },
           "reservation_comment": {
             "anyOf": [
@@ -71952,6 +72732,52 @@
             ],
             "title": "Arrival Time Hint"
           },
+          "reconfirmation_sent_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reconfirmation Sent At"
+          },
+          "reconfirmation_response": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reconfirmation Response"
+          },
+          "reconfirmation_responded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reconfirmation Responded At"
+          },
+          "reconfirmation_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reconfirmation Note"
+          },
           "reservation_comment": {
             "anyOf": [
               {
@@ -72159,6 +72985,41 @@
           "locked"
         ],
         "title": "ReservationReassignmentLockRequest"
+      },
+      "ReservationReconfirmationLinkRead": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "whatsapp_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whatsapp Url"
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Sent At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "message",
+          "sent_at"
+        ],
+        "title": "ReservationReconfirmationLinkRead"
       },
       "ReservationRoomMoveSummaryRead": {
         "properties": {
@@ -78497,6 +79358,45 @@
           "refund"
         ],
         "title": "TransactionTypeEnum"
+      },
+      "TransferDepositLinkRead": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "whatsapp_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whatsapp Url"
+          },
+          "amount": {
+            "type": "string",
+            "title": "Amount"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "message",
+          "amount",
+          "currency"
+        ],
+        "title": "TransferDepositLinkRead"
       },
       "TrialRequest": {
         "properties": {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T17:24:13.700Z",
+  "generatedAt": "2026-12-02T22:25:20.558Z",
   "graphPath": ".graphify/graph.json",
   "maxDepth": 15,
   "includeTests": false,
@@ -1592,6 +1592,30 @@
       "fileCount": 1,
       "files": [
         "app/services/reservation_reconfirmation_service.py"
+      ],
+      "criticality": 0.42,
+      "warnings": []
+    },
+    {
+      "id": "flow:services_transfer_deposit_service_issue_token",
+      "name": "issue_token",
+      "entryPoint": "services_transfer_deposit_service_issue_token",
+      "entryPointId": "services_transfer_deposit_service_issue_token",
+      "path": [
+        "services_transfer_deposit_service_issue_token",
+        "services_transfer_deposit_service_signature",
+        "services_transfer_deposit_service_secret"
+      ],
+      "qualifiedPath": [
+        "services_transfer_deposit_service_issue_token",
+        "services_transfer_deposit_service_signature",
+        "services_transfer_deposit_service_secret"
+      ],
+      "depth": 2,
+      "nodeCount": 3,
+      "fileCount": 1,
+      "files": [
+        "app/services/transfer_deposit_service.py"
       ],
       "criticality": 0.42,
       "warnings": []
@@ -5048,6 +5072,32 @@
       "fileCount": 1,
       "files": [
         "app/services/reservation_reconfirmation_service.py"
+      ],
+      "criticality": 0.3575,
+      "warnings": []
+    },
+    {
+      "id": "flow:services_transfer_deposit_service_parse_token",
+      "name": "parse_token",
+      "entryPoint": "services_transfer_deposit_service_parse_token",
+      "entryPointId": "services_transfer_deposit_service_parse_token",
+      "path": [
+        "services_transfer_deposit_service_parse_token",
+        "services_transfer_deposit_service_signature",
+        "services_transfer_deposit_service_transferdepositerror",
+        "services_transfer_deposit_service_secret"
+      ],
+      "qualifiedPath": [
+        "services_transfer_deposit_service_parse_token",
+        "services_transfer_deposit_service_signature",
+        "services_transfer_deposit_service_transferdepositerror",
+        "services_transfer_deposit_service_secret"
+      ],
+      "depth": 2,
+      "nodeCount": 4,
+      "fileCount": 1,
+      "files": [
+        "app/services/transfer_deposit_service.py"
       ],
       "criticality": 0.3575,
       "warnings": []
@@ -20511,6 +20561,38 @@
       "warnings": []
     },
     {
+      "id": "flow:api_transfer_deposits_read_transfer_deposit",
+      "name": "read_transfer_deposit",
+      "entryPoint": "api_transfer_deposits_read_transfer_deposit",
+      "entryPointId": "api_transfer_deposits_read_transfer_deposit",
+      "path": [
+        "api_transfer_deposits_read_transfer_deposit",
+        "api_transfer_deposits_load",
+        "api_transfer_deposits_read",
+        "api_transfer_deposits_hotel",
+        "api_transfer_deposits_publicbankaccount",
+        "api_transfer_deposits_publicproofread",
+        "api_transfer_deposits_publictransferdepositread"
+      ],
+      "qualifiedPath": [
+        "api_transfer_deposits_read_transfer_deposit",
+        "api_transfer_deposits_load",
+        "api_transfer_deposits_read",
+        "api_transfer_deposits_hotel",
+        "api_transfer_deposits_publicbankaccount",
+        "api_transfer_deposits_publicproofread",
+        "api_transfer_deposits_publictransferdepositread"
+      ],
+      "depth": 2,
+      "nodeCount": 7,
+      "fileCount": 1,
+      "files": [
+        "app/api/transfer_deposits.py"
+      ],
+      "criticality": 0.17,
+      "warnings": []
+    },
+    {
       "id": "flow:services_reservation_operations_service_rebook_ota_reservation_as_direct",
       "name": "rebook_ota_reservation_as_direct",
       "entryPoint": "services_reservation_operations_service_rebook_ota_reservation_as_direct",
@@ -22327,6 +22409,38 @@
       "warnings": []
     },
     {
+      "id": "flow:api_transfer_deposits_upload_transfer_proof",
+      "name": "upload_transfer_proof",
+      "entryPoint": "api_transfer_deposits_upload_transfer_proof",
+      "entryPointId": "api_transfer_deposits_upload_transfer_proof",
+      "path": [
+        "api_transfer_deposits_upload_transfer_proof",
+        "api_transfer_deposits_load",
+        "api_transfer_deposits_read",
+        "api_transfer_deposits_hotel",
+        "api_transfer_deposits_publicbankaccount",
+        "api_transfer_deposits_publicproofread",
+        "api_transfer_deposits_publictransferdepositread"
+      ],
+      "qualifiedPath": [
+        "api_transfer_deposits_upload_transfer_proof",
+        "api_transfer_deposits_load",
+        "api_transfer_deposits_read",
+        "api_transfer_deposits_hotel",
+        "api_transfer_deposits_publicbankaccount",
+        "api_transfer_deposits_publicproofread",
+        "api_transfer_deposits_publictransferdepositread"
+      ],
+      "depth": 2,
+      "nodeCount": 7,
+      "fileCount": 1,
+      "files": [
+        "app/api/transfer_deposits.py"
+      ],
+      "criticality": 0.17,
+      "warnings": []
+    },
+    {
       "id": "flow:services_onboarding_service_upsert_categories",
       "name": "upsert_categories",
       "entryPoint": "services_onboarding_service_upsert_categories",
@@ -22526,6 +22640,32 @@
       "fileCount": 1,
       "files": [
         "frontend/src/hooks/useNotifications.ts"
+      ],
+      "criticality": 0.17,
+      "warnings": []
+    },
+    {
+      "id": "flow:services_transfer_deposit_service_whatsapp_message",
+      "name": "whatsapp_message",
+      "entryPoint": "services_transfer_deposit_service_whatsapp_message",
+      "entryPointId": "services_transfer_deposit_service_whatsapp_message",
+      "path": [
+        "services_transfer_deposit_service_whatsapp_message",
+        "services_transfer_deposit_service_amount_due",
+        "services_transfer_deposit_service_money",
+        "services_transfer_deposit_service_decimal"
+      ],
+      "qualifiedPath": [
+        "services_transfer_deposit_service_whatsapp_message",
+        "services_transfer_deposit_service_amount_due",
+        "services_transfer_deposit_service_money",
+        "services_transfer_deposit_service_decimal"
+      ],
+      "depth": 2,
+      "nodeCount": 4,
+      "fileCount": 1,
+      "files": [
+        "app/services/transfer_deposit_service.py"
       ],
       "criticality": 0.17,
       "warnings": []
@@ -24189,6 +24329,28 @@
       "warnings": []
     },
     {
+      "id": "flow:public_transferdepositpage_transferdepositpage",
+      "name": "TransferDepositPage",
+      "entryPoint": "public_transferdepositpage_transferdepositpage",
+      "entryPointId": "public_transferdepositpage_transferdepositpage",
+      "path": [
+        "public_transferdepositpage_transferdepositpage",
+        "public_transferdepositpage_shortdate"
+      ],
+      "qualifiedPath": [
+        "public_transferdepositpage_transferdepositpage",
+        "public_transferdepositpage_shortdate"
+      ],
+      "depth": 1,
+      "nodeCount": 2,
+      "fileCount": 1,
+      "files": [
+        "frontend/src/views/public/TransferDepositPage.tsx"
+      ],
+      "criticality": 0.16,
+      "warnings": []
+    },
+    {
       "id": "flow:analytics_analyticspages_ultraguard",
       "name": "UltraGuard",
       "entryPoint": "analytics_analyticspages_ultraguard",
@@ -25096,6 +25258,28 @@
       "fileCount": 1,
       "files": [
         "app/services/analytics_facts.py"
+      ],
+      "criticality": 0.16,
+      "warnings": []
+    },
+    {
+      "id": "flow:services_transfer_deposit_service_can_pay",
+      "name": "can_pay",
+      "entryPoint": "services_transfer_deposit_service_can_pay",
+      "entryPointId": "services_transfer_deposit_service_can_pay",
+      "path": [
+        "services_transfer_deposit_service_can_pay",
+        "services_transfer_deposit_service_account_ready"
+      ],
+      "qualifiedPath": [
+        "services_transfer_deposit_service_can_pay",
+        "services_transfer_deposit_service_account_ready"
+      ],
+      "depth": 1,
+      "nodeCount": 2,
+      "fileCount": 1,
+      "files": [
+        "app/services/transfer_deposit_service.py"
       ],
       "criticality": 0.16,
       "warnings": []
@@ -26134,6 +26318,30 @@
       "fileCount": 1,
       "files": [
         "app/services/stock_service.py"
+      ],
+      "criticality": 0.16,
+      "warnings": []
+    },
+    {
+      "id": "flow:api_transfer_deposits_create_transfer_deposit_link",
+      "name": "create_transfer_deposit_link",
+      "entryPoint": "api_transfer_deposits_create_transfer_deposit_link",
+      "entryPointId": "api_transfer_deposits_create_transfer_deposit_link",
+      "path": [
+        "api_transfer_deposits_create_transfer_deposit_link",
+        "api_transfer_deposits_hotel",
+        "api_transfer_deposits_transferdepositlinkread"
+      ],
+      "qualifiedPath": [
+        "api_transfer_deposits_create_transfer_deposit_link",
+        "api_transfer_deposits_hotel",
+        "api_transfer_deposits_transferdepositlinkread"
+      ],
+      "depth": 1,
+      "nodeCount": 3,
+      "fileCount": 1,
+      "files": [
+        "app/api/transfer_deposits.py"
       ],
       "criticality": 0.16,
       "warnings": []
@@ -30556,6 +30764,28 @@
       "fileCount": 1,
       "files": [
         "app/api/health.py"
+      ],
+      "criticality": 0.16,
+      "warnings": []
+    },
+    {
+      "id": "flow:public_transferdepositpage_receipttobase64",
+      "name": "receiptToBase64",
+      "entryPoint": "public_transferdepositpage_receipttobase64",
+      "entryPointId": "public_transferdepositpage_receipttobase64",
+      "path": [
+        "public_transferdepositpage_receipttobase64",
+        "public_transferdepositpage_readasbase64"
+      ],
+      "qualifiedPath": [
+        "public_transferdepositpage_receipttobase64",
+        "public_transferdepositpage_readasbase64"
+      ],
+      "depth": 1,
+      "nodeCount": 2,
+      "fileCount": 1,
+      "files": [
+        "frontend/src/views/public/TransferDepositPage.tsx"
       ],
       "criticality": 0.16,
       "warnings": []

@@ -100,6 +100,9 @@ const VerifyEmailPage = lazy(() =>
 const ReconfirmationPage = lazy(() =>
   import("./views/public/ReconfirmationPage").then((m) => ({ default: m.ReconfirmationPage }))
 );
+const TransferDepositPage = lazy(() =>
+  import("./views/public/TransferDepositPage").then((m) => ({ default: m.TransferDepositPage }))
+);
 
 // Protected app pages.
 const CashRegisterPage = lazy(() =>
@@ -464,6 +467,14 @@ const publicRoutes = [
     element: (
       <AppHostOnly>
         <ForgotPasswordPage />
+      </AppHostOnly>
+    )
+  },
+  {
+    path: "/pagar-sena",
+    element: (
+      <AppHostOnly>
+        <TransferDepositPage />
       </AppHostOnly>
     )
   },

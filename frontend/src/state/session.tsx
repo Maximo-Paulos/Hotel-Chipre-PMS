@@ -131,10 +131,11 @@ const isMasterAdminPath = (): boolean => {
   return path === MASTER_ADMIN_PATH_PREFIX || path.startsWith(`${MASTER_ADMIN_PATH_PREFIX}/`);
 };
 
-// The guest reconfirmation page (/reconfirmar) is opened by hotel guests from
-// a WhatsApp link: they never hold a staff session, so a restore would only 401.
+// Guest pages (/reconfirmar, /pagar-sena) are opened by hotel guests from a
+// WhatsApp link: they never hold a staff session, so a restore would only 401.
+const GUEST_LINK_PATHS = new Set(["/reconfirmar", "/pagar-sena"]);
 const isGuestReconfirmationPath = (): boolean =>
-  typeof window !== "undefined" && window.location.pathname === "/reconfirmar";
+  typeof window !== "undefined" && GUEST_LINK_PATHS.has(window.location.pathname);
 
 const isSessionRecoveryLoginPath = (): boolean => {
   if (typeof window === "undefined" || window.location.pathname !== "/login") return false;

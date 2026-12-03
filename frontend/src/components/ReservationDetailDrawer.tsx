@@ -74,6 +74,7 @@ import TemporaryCancelPermissionRequest from "./TemporaryCancelPermissionRequest
 import { RestrictionOverrideModal } from "./RestrictionOverrideModal";
 import { ReservationGuestArrivalPanel } from "./ReservationGuestArrivalPanel";
 import { ReservationReconfirmationPanel } from "./ReservationReconfirmationPanel";
+import { ReservationTransferDepositPanel } from "./ReservationTransferDepositPanel";
 import { CompanyTermsReviewPanel } from "./CompanyTermsReviewPanel";
 
 type CheckinCaptureForm = {
@@ -2453,6 +2454,17 @@ export function ReservationDetailDrawer({ reservationId, onClose }: Props) {
                     </>
                   )}
                 </section>
+              ) : null}
+
+              {permissionsKnown ? (
+                <ReservationTransferDepositPanel
+                  reservation={reservation}
+                  canSend={hasPermission("cash:operate")}
+                  canViewProofs={
+                    hasPermission("cash:operate") || hasPermission("payment:proof:view") || hasPermission("payment:proof:review")
+                  }
+                  canReviewProofs={hasPermission("payment:proof:review")}
+                />
               ) : null}
 
               {reservation.status !== "cancelled" && reservation.status !== "checked_out" &&

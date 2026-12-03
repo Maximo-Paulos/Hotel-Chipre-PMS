@@ -116,6 +116,11 @@ class HotelConfiguration(Base):
     enable_credit_card = Column(Boolean, nullable=False, default=False)
     enable_debit_card = Column(Boolean, nullable=False, default=False)
     enable_bank_transfer = Column(Boolean, nullable=False, default=False)
+    # Where guests send a transfer deposit (shown on the guest deposit page).
+    bank_transfer_alias = Column(String(20), nullable=True)
+    bank_transfer_cbu = Column(String(22), nullable=True)
+    bank_transfer_holder = Column(String(120), nullable=True)
+    bank_transfer_bank = Column(String(80), nullable=True)
 
     # Cancellation policies
     free_cancellation_hours = Column(Integer, nullable=False, default=48)
